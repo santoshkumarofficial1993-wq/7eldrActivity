@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Elder Daily Activity Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        /* ── Reset & base ── */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2a7a62;
+            --primary-light: #e6f3ef;
+            --primary-dark: #1e5c4a;
+            --accent: #f5a623;
+            --accent-light: #fdf3e0;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --radius: 20px;
+            --radius-sm: 12px;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.14);
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-800);
+            line-height: 1.6;
+            padding: 0 0 2rem 0;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* ── Buttons ── */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.75rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(42, 122, 98, 0.35);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+        .btn-accent {
+            background: var(--accent);
+            color: #fff;
+        }
+        .btn-accent:hover {
+            background: #e0991e;
+            box-shadow: 0 8px 25px rgba(245, 166, 35, 0.4);
+        }
+
+        /* ── Header ── */
+        header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.75rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: var(--transition);
+        }
+        header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+        }
+        .logo i {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        nav a {
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            color: var(--gray-600);
+        }
+        nav a:hover {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+        nav a.active {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .header-actions .btn {
+            padding: 0.5rem 1.25rem;
+            font-size: 0.9rem;
+        }
+
+        /* ── Hero ── */
+        .hero {
+            padding: 3rem 0 4rem 0;
+            background: linear-gradient(135deg, #f0faf7 0%, #e6f3ef 100%);
+            border-radius: 0 0 60px 60px;
+            margin-bottom: 2rem;
+        }
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1.15;
+            color: var(--gray-900);
+            margin-bottom: 1rem;
+        }
+        .hero-content h1 span {
+            color: var(--primary);
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--gray-600);
+            max-width: 480px;
+            margin-bottom: 2rem;
+        }
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 2.5rem;
+            margin-top: 2.5rem;
+        }
+        .hero-stats div {
+            text-align: center;
+        }
+        .hero-stats strong {
+            display: block;
+            font-size: 2rem;
+            color: var(--primary-dark);
+        }
+        .hero-stats span {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        .hero-visual .illustration {
+            width: 100%;
+            max-width: 420px;
+            aspect-ratio: 1 / 1;
+            background: linear-gradient(145deg, #fff, var(--primary-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            color: var(--primary);
+            box-shadow: 0 20px 60px rgba(42, 122, 98, 0.15);
+            position: relative;
+        }
+        .hero-visual .illustration .ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px dashed var(--primary);
+            opacity: 0.2;
+            animation: spin 30s linear infinite;
+        }
+        .hero-visual .illustration .ring:nth-child(1) {
+            width: 110%;
+            height: 110%;
+        }
+        .hero-visual .illustration .ring:nth-child(2) {
+            width: 130%;
+            height: 130%;
+            animation-duration: 45s;
+            animation-direction: reverse;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ── Section titles ── */
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .section-title i {
+            color: var(--primary);
+            font-size: 2rem;
+        }
+        .section-sub {
+            color: var(--gray-500);
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        /* ── Daily Schedule ── */
+        .schedule-section {
+            padding: 2rem 0 3rem 0;
+        }
+
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .schedule-card {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 1.5rem 1.75rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            align-items: flex-start;
+            gap: 1.25rem;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .schedule-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+        .schedule-card .time {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 0.3rem 0.9rem;
+            border-radius: 50px;
+            white-space: nowrap;
+            margin-top: 0.1rem;
+        }
+        .schedule-card .icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+        .schedule-card .info h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.15rem;
+        }
+        .schedule-card .info p {
+            color: var(--gray-500);
+            font-size: 0.95rem;
+        }
+        .schedule-card .info .tag {
+            display: inline-block;
+            margin-top: 0.4rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.2rem 0.8rem;
+            border-radius: 50px;
+            background: var(--gray-100);
+            color: var(--gray-600);
+        }
+        .schedule-card .info .tag.physical {
+            background: #dbeafe;
+            color: #1e4a8a;
+        }
+        .schedule-card .info .tag.mental {
+            background: #fce7f3;
+            color: #9d174d;
+        }
+        .schedule-card .info .tag.social {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .schedule-card .info .tag.relax {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        /* ── Activity Categories ── */
+        .categories-section {
+            padding: 2rem 0 3rem 0;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .category-card {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .category-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+        }
+        .category-card .icon {
+            font-size: 2.8rem;
+            margin-bottom: 0.75rem;
+        }
+        .category-card h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+        .category-card p {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+        }
+
+        /* ── Progress Tracker ── */
+        .progress-section {
+            padding: 2rem 0 3rem 0;
+        }
+
+        .progress-wrapper {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .progress-header h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        .progress-header .progress-percent {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .progress-bar-track {
+            width: 100%;
+            height: 12px;
+            background: var(--gray-200);
+            border-radius: 50px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        .progress-bar-track .bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 50px;
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .progress-tasks {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+        .progress-tasks label {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.6rem 1rem;
+            border-radius: var(--radius-sm);
+            background: var(--gray-50);
+            transition: var(--transition);
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.95rem;
+            border: 1px solid transparent;
+        }
+        .progress-tasks label:hover {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+        .progress-tasks label.checked {
+            background: var(--primary-light);
+            border-color: var(--primary);
+            color: var(--primary-dark);
+        }
+        .progress-tasks label.checked .task-text {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+        .progress-tasks input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .progress-tasks .task-icon {
+            font-size: 1.1rem;
+        }
+
+        /* ── Tips ── */
+        .tips-section {
+            padding: 2rem 0 3rem 0;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .tip-card {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 2rem 1.75rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-left: 5px solid var(--primary);
+        }
+        .tip-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+        .tip-card:nth-child(2) {
+            border-left-color: var(--accent);
+        }
+        .tip-card:nth-child(3) {
+            border-left-color: #7c3aed;
+        }
+        .tip-card .icon {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+        .tip-card h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+        .tip-card p {
+            color: var(--gray-500);
+            font-size: 0.95rem;
+        }
+
+        /* ── CTA ── */
+        .cta-section {
+            padding: 3rem 0;
+        }
+        .cta-box {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            border-radius: var(--radius);
+            padding: 3rem 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            color: #fff;
+        }
+        .cta-box h2 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        .cta-box p {
+            opacity: 0.85;
+            font-size: 1.1rem;
+            max-width: 500px;
+        }
+        .cta-box .btn {
+            background: #fff;
+            color: var(--primary-dark);
+        }
+        .cta-box .btn:hover {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ── Footer ── */
+        footer {
+            margin-top: 3rem;
+            padding: 2rem 0 1.5rem 0;
+            border-top: 1px solid var(--gray-200);
+            text-align: center;
+            color: var(--gray-500);
+            font-size: 0.9rem;
+        }
+        footer .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 0.75rem;
+            flex-wrap: wrap;
+        }
+        footer .footer-links a {
+            color: var(--gray-600);
+            transition: var(--transition);
+        }
+        footer .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 1024px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-actions {
+                justify-content: center;
+            }
+            .hero-stats {
+                justify-content: center;
+            }
+            .hero-visual .illustration {
+                max-width: 280px;
+                font-size: 5rem;
+            }
+            .schedule-grid {
+                grid-template-columns: 1fr;
+            }
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .tips-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .progress-tasks {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.75rem;
+            }
+            nav {
+                justify-content: center;
+            }
+            .header-actions {
+                justify-content: center;
+            }
+            .hero {
+                padding: 2rem 0 3rem 0;
+            }
+            .hero-content h1 {
+                font-size: 2.4rem;
+            }
+            .hero-stats {
+                gap: 1.5rem;
+            }
+            .hero-stats strong {
+                font-size: 1.5rem;
+            }
+            .categories-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+            .cta-box {
+                padding: 2rem 1.5rem;
+                flex-direction: column;
+                text-align: center;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .schedule-card {
+                flex-wrap: wrap;
+            }
+            .progress-wrapper {
+                padding: 1.5rem;
+            }
+            .progress-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            .hero-visual .illustration {
+                max-width: 200px;
+                font-size: 3.5rem;
+            }
+            .container {
+                padding: 0 1rem;
+            }
+            nav a {
+                font-size: 0.85rem;
+                padding: 0.4rem 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ─── HEADER ─── -->
+    <header>
+        <div class="container">
+            <a href="#" class="logo">
+                <i class="fas fa-leaf"></i>
+                ElderGuide
+            </a>
+            <nav>
+                <a href="#" class="active">Home</a>
+                <a href="#schedule">Schedule</a>
+                <a href="#categories">Activities</a>
+                <a href="#progress">Progress</a>
+                <a href="#tips">Tips</a>
+            </nav>
+            <div class="header-actions">
+                <a href="#" class="btn btn-outline" style="padding:0.5rem 1.25rem; font-size:0.9rem;">
+                    <i class="fas fa-calendar-check"></i> Today
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ─── HERO ─── -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Your Daily <span>Activity</span> Guide</h1>
+                <p>
+                    Stay active, healthy, and happy with a personalized daily
+                    routine designed especially for you.
+                </p>
+                <div class="hero-actions">
+                    <a href="#schedule" class="btn">
+                        <i class="fas fa-play"></i> Get Started
+                    </a>
+                    <a href="#tips" class="btn btn-outline">
+                        <i class="fas fa-lightbulb"></i> Health Tips
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div>
+                        <strong>7</strong>
+                        <span>Daily Activities</span>
+                    </div>
+                    <div>
+                        <strong>4</strong>
+                        <span>Activity Types</span>
+                    </div>
+                    <div>
+                        <strong>100%</strong>
+                        <span>Wellness Focus</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="illustration">
+                    <span class="ring"></span>
+                    <span class="ring"></span>
+                    <i class="fas fa-person-walking"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+
+        <!-- ─── SCHEDULE ─── -->
+        <section class="schedule-section" id="schedule">
+            <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem; margin-bottom:0.5rem;">
+                <div>
+                    <h2 class="section-title"><i class="fas fa-clock"></i> Today's Schedule</h2>
+                    <p class="section-sub">A balanced mix of movement, rest, and connection.</p>
+                </div>
+                <span style="background:var(--primary-light); padding:0.4rem 1.2rem; border-radius:50px; font-weight:600; color:var(--primary-dark);">
+                    <i class="fas fa-calendar-day"></i> July 10, 2026
+                </span>
+            </div>
+
+            <div class="schedule-grid">
+                <div class="schedule-card">
+                    <div class="icon"><i class="fas fa-sun"></i></div>
+                    <div class="info">
+                        <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+                            <h4>Morning Stretch &amp; Breathing</h4>
+                            <span class="time">7:00 – 7:30</span>
+                        </div>
+                        <p>Gentle stretches and deep breathing to start the day.</p>
+                        <span class="tag physical">Physical</span>
+                    </div>
+                </div>
+
+                <div class="schedule-card">
+                    <div class="icon"><i class="fas fa-brain"></i></div>
+                    <div class="info">
+                        <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+                            <h4>Brain Games &amp; Puzzles</h4>
+                            <span class="time">9:00 – 9:45</span>
+                        </div>
+                        <p>Crossword, Sudoku, or memory exercises.</p>
+                        <span class="tag mental">Mental</span>
+                    </div>
+                </div>
+
+                <div class="schedule-card">
+                    <div class="icon"><i class="fas fa-utensils"></i></div>
+                    <div class="info">
+                        <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+                            <h4>Healthy Breakfast</h4>
+                            <span class="time">8:00 – 8:30</span>
+                        </div>
+                        <p>Nourishing meal with fruits, oats, and protein.</p>
+                        <span class="tag relax">Relax</span>
+                    </div>
+                </div>
+
+                <div class="schedule-card">
+                    <div class="icon"><i class="fas fa-people-arrows"></i></div>
+                    <div class="info">
+                        <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+                            <h4>Social Hour</h4>
+                            <span class="time">11:00 – 12:00</span>
+                        </div>
+                        <p>Call a friend, video chat with family, or join a group.</p>
+                        <span class="tag social">Social</span>
+                    </div>
+                </div>
+
+                <div class="schedule-card">
+                    <div class="icon"><i class="fas fa-walking"></i></div>
+                    <div class="info">
+                        <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+                            <h4>Outdoor Walk</h4>
+                            <span class="time">3:00 – 3:45</span>
+                        </div>
+                        <p>Fresh air and light walking in the garden or park.</p>
+                        <span class="tag physical">Physical</span>
+                    </div>
+                </div>
+
+                <div class="schedule-card">
+                    <div class="icon"><i class="fas fa-music"></i></div>
+                    <div class="info">
+                        <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+                            <h4>Relaxation &amp; Music</h4>
+                            <span class="time">5:30 – 6:15</span>
+                        </div>
+                        <p>Listen to calming music or practice mindfulness.</p>
+                        <span class="tag relax">Relax</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── CATEGORIES ─── -->
+        <section class="categories-section" id="categories">
+            <h2 class="section-title"><i class="fas fa-th-large"></i> Activity Types</h2>
+            <p class="section-sub">Four pillars of a healthy daily routine.</p>
+
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="icon">🧘</div>
+                    <h4>Physical</h4>
+                    <p>Stretching, walking, and light exercises to keep your body strong.</p>
+                </div>
+                <div class="category-card">
+                    <div class="icon">🧠</div>
+                    <h4>Mental</h4>
+                    <p>Puzzles, reading, and learning to keep your mind sharp.</p>
+                </div>
+                <div class="category-card">
+                    <div class="icon">🤝</div>
+                    <h4>Social</h4>
+                    <p>Connect with loved ones, share stories, and stay engaged.</p>
+                </div>
+                <div class="category-card">
+                    <div class="icon">🌿</div>
+                    <h4>Relaxation</h4>
+                    <p>Rest, music, meditation, and quiet time to recharge.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── PROGRESS ─── -->
+        <section class="progress-section" id="progress">
+            <h2 class="section-title"><i class="fas fa-chart-simple"></i> Today's Progress</h2>
+            <p class="section-sub">Track your daily activities and stay motivated.</p>
+
+            <div class="progress-wrapper">
+                <div class="progress-header">
+                    <h3><i class="fas fa-flag-checkered" style="color:var(--primary);"></i> Daily Goals</h3>
+                    <span class="progress-percent" id="progressPercent">0%</span>
+                </div>
+
+                <div class="progress-bar-track">
+                    <div class="bar" id="progressBar" style="width:0%;"></div>
+                </div>
+
+                <div class="progress-tasks" id="progressTasks">
+                    <label>
+                        <input type="checkbox" data-points="1" />
+                        <span class="task-icon">🧘</span>
+                        <span class="task-text">Morning Stretch</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" data-points="1" />
+                        <span class="task-icon">🧩</span>
+                        <span class="task-text">Brain Games</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" data-points="1" />
+                        <span class="task-icon">🥗</span>
+                        <span class="task-text">Healthy Breakfast</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" data-points="1" />
+                        <span class="task-icon">📞</span>
+                        <span class="task-text">Social Call</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" data-points="1" />
+                        <span class="task-icon">🚶</span>
+                        <span class="task-text">Outdoor Walk</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" data-points="1" />
+                        <span class="task-icon">🎵</span>
+                        <span class="task-text">Relaxation Time</span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── TIPS ─── -->
+        <section class="tips-section" id="tips">
+            <h2 class="section-title"><i class="fas fa-lightbulb"></i> Wellness Tips</h2>
+            <p class="section-sub">Simple ways to enhance your daily well-being.</p>
+
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="icon">💧</div>
+                    <h4>Stay Hydrated</h4>
+                    <p>Drink at least 8 glasses of water throughout the day to keep your body and mind refreshed.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="icon">🕊️</div>
+                    <h4>Mindful Moments</h4>
+                    <p>Take 5 minutes to sit quietly, breathe deeply, and appreciate the present moment.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="icon">🍎</div>
+                    <h4>Balanced Nutrition</h4>
+                    <p>Include a variety of fruits, vegetables, whole grains, and lean proteins in your meals.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── CTA ─── -->
+        <section class="cta-section">
+            <div class="cta-box">
+                <div>
+                    <h2><i class="fas fa-heart" style="margin-right:0.5rem;"></i> Stay Active, Stay Happy</h2>
+                    <p>Follow your daily guide and embrace a healthier lifestyle every single day.</p>
+                </div>
+                <a href="#schedule" class="btn">
+                    <i class="fas fa-arrow-right"></i> View Schedule
+                </a>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ─── FOOTER ─── -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">Home</a>
+                <a href="#schedule">Schedule</a>
+                <a href="#categories">Activities</a>
+                <a href="#progress">Progress</a>
+                <a href="#tips">Tips</a>
+            </div>
+            <p>
+                <i class="fas fa-leaf" style="color:var(--primary);"></i>
+                &copy; 2026 ElderGuide — crafted with care for your well-being.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ─── JavaScript ─── -->
+    <script>
+        (function() {
+            'use strict';
+
+            const checkboxes = document.querySelectorAll('#progressTasks input[type="checkbox"]');
+            const progressBar = document.getElementById('progressBar');
+            const progressPercent = document.getElementById('progressPercent');
+            const totalTasks = checkboxes.length;
+
+            function updateProgress() {
+                let checked = 0;
+                checkboxes.forEach(cb => {
+                    if (cb.checked) checked++;
+                    // toggle label class
+                    const label = cb.closest('label');
+                    if (label) {
+                        if (cb.checked) {
+                            label.classList.add('checked');
+                        } else {
+                            label.classList.remove('checked');
+                        }
+                    }
+                });
+                const percent = totalTasks === 0 ? 0 : Math.round((checked / totalTasks) * 100);
+                progressBar.style.width = percent + '%';
+                progressPercent.textContent = percent + '%';
+
+                // store in localStorage
+                const state = [];
+                checkboxes.forEach(cb => state.push(cb.checked));
+                localStorage.setItem('elderGuideProgress', JSON.stringify(state));
+            }
+
+            // load from localStorage
+            function loadProgress() {
+                try {
+                    const saved = localStorage.getItem('elderGuideProgress');
+                    if (saved) {
+                        const state = JSON.parse(saved);
+                        checkboxes.forEach((cb, index) => {
+                            if (index < state.length) {
+                                cb.checked = state[index];
+                            }
+                        });
+                    }
+                } catch (_) { /* ignore */ }
+                updateProgress();
+            }
+
+            checkboxes.forEach(cb => {
+                cb.addEventListener('change', updateProgress);
+            });
+
+            loadProgress();
+
+            // Smooth scroll for nav links
+            document.querySelectorAll('nav a, .footer-links a, .hero-actions a, .cta-box a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href && href.startsWith('#')) {
+                        const target = document.querySelector(href);
+                        if (target) {
+                            e.preventDefault();
+                            const offset = 80;
+                            const top = target.getBoundingClientRect().top + window.scrollY - offset;
+                            window.scrollTo({ top, behavior: 'smooth' });
+                        }
+                    }
+                });
+            });
+
+            // Active nav link on scroll
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('nav a');
+
+            function updateActiveNav() {
+                let current = '';
+                sections.forEach(section => {
+                    const rect = section.getBoundingClientRect();
+                    if (rect.top <= 120) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', updateActiveNav);
+            window.addEventListener('load', updateActiveNav);
+
+        })();
+    </script>
+
+</body>
+</html>
